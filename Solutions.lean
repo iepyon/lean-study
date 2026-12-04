@@ -1,0 +1,7 @@
+import Solutions.Ch01Basics
+import Solutions.Ch02Inductive
+import Solutions.Ch03Structures
+import Solutions.Ch04TypeClasses
+import Solutions.Ch05Propositions
+import Solutions.Ch06Tactics
+import Solutions.Ch07Induction

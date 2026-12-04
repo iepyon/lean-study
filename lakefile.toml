@@ -1,0 +1,9 @@
+name = "lean-study"
+version = "0.1.0"
+defaultTargets = ["LeanStudy", "Solutions"]
+
+[[lean_lib]]
+name = "LeanStudy"
+
+[[lean_lib]]
+name = "Solutions"
