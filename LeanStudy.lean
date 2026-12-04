@@ -5,3 +5,7 @@ import LeanStudy.Ch04TypeClasses
 import LeanStudy.Ch05Propositions
 import LeanStudy.Ch06Tactics
 import LeanStudy.Ch07Induction
+import LeanStudy.Ch08TypeInvariants
+import LeanStudy.Ch09Aggregate
+import LeanStudy.Ch10Sequences
+import LeanStudy.Ch11SpecImpl

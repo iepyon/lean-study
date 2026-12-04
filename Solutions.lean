@@ -5,3 +5,7 @@ import Solutions.Ch04TypeClasses
 import Solutions.Ch05Propositions
 import Solutions.Ch06Tactics
 import Solutions.Ch07Induction
+import Solutions.Ch08TypeInvariants
+import Solutions.Ch09Aggregate
+import Solutions.Ch10Sequences
+import Solutions.Ch11SpecImpl
