@@ -75,7 +75,7 @@ def Shape.area : Shape → Nat := sorry
 -- example : (Shape.circle 2).area = 12 := rfl
 -- example : (Shape.rect 3 4).area = 12 := rfl
 
-/-- 演習2-4: 信号の色を表す帰納型 `Signal`（red / yellow / green）を自分で定義し、
+/-! 演習2-4: 信号の色を表す帰納型 `Signal`（red / yellow / green）を自分で定義し、
 「進んでよいか」を返す `Signal.canGo` を作ってみよう（green のときだけ true）。
 ここは自由記述。下に書いてみよう。 -/
 
