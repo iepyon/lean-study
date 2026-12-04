@@ -85,7 +85,7 @@ theorem apply_inv (s : Inventory) (c : Cmd) (h : s.Inv) :
     (s.apply c).Inv := by
   sorry
 
-/-- 演習9-5: わざとバグを入れてみよう。
+/-! 演習9-5: わざとバグを入れてみよう。
 `.reserve` の条件 `s.reserved + n ≤ s.onHand` を消したら、どの定理が証明できなくなるか？
 （試したら元に戻すこと） -/
 
