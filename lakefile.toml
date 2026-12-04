@@ -1,4 +1,4 @@
-name = "lean-study"
+name = "lean_study"
 version = "0.1.0"
 defaultTargets = ["LeanStudy", "Solutions"]
 
