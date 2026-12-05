@@ -1,6 +1,6 @@
-/-! # 第9章 解答例 -/
+/-! # 第12章 解答例 -/
 
-namespace Solution.Ch09
+namespace Solution.Ch12
 
 structure Inventory where
   onHand : Nat
@@ -66,7 +66,7 @@ theorem apply_inv (s : Inventory) (c : Cmd) (h : s.Inv) :
   | release n => exact release_inv s n h
   | ship n => exact ship_inv s n h
 
-/- 演習9-5 の答え: 条件を消すと reserve_inv が証明できなくなり、
+/- 演習12-5 の答え: 条件を消すと reserve_inv が証明できなくなり、
    それを使う apply_inv もエラーになる。バグがコンパイル時に見つかる。 -/
 
-end Solution.Ch09
+end Solution.Ch12

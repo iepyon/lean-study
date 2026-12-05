@@ -1,6 +1,6 @@
-/-! # 第6章 解答例 -/
+/-! # 第7章 解答例 -/
 
-namespace Solution.Ch06
+namespace Solution.Ch07
 
 theorem ex6_1 (p q : Prop) : (p → q) → ¬q → ¬p := by
   intro hpq hnq hp
@@ -33,4 +33,4 @@ theorem ex6_6 (p q r : Prop) : (p ∨ q) ∧ r → (p ∧ r) ∨ (q ∧ r) := by
     | inl hp => exact Or.inl ⟨hp, hr⟩
     | inr hq => exact Or.inr ⟨hq, hr⟩
 
-end Solution.Ch06
+end Solution.Ch07

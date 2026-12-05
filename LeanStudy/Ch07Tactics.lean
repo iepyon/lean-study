@@ -1,5 +1,5 @@
 /-!
-# 第6章 タクティク
+# 第7章 タクティク
 
 `by` の後にタクティク（証明の手順）を並べると、ゴールを少しずつ変形して証明できる。
 Infoview に現在のゴール（`⊢` の右側）と使える仮定が表示されるので、
@@ -18,7 +18,7 @@ Infoview に現在のゴール（`⊢` の右側）と使える仮定が表示�
 | `decide` | 有限の計算で決まる命題を判定する |
 -/
 
-namespace Ch06
+namespace Ch07
 
 theorem and_swap (p q : Prop) : p ∧ q → q ∧ p := by
   intro h
@@ -56,28 +56,28 @@ theorem decide_example : 7 * 6 = 42 := by
 
 すべて `by` から始めるタクティク証明で書いてみよう。 -/
 
-/-- 演習6-1: 対偶 (第5章と同じ命題をタクティクで) -/
+/-- 演習7-1: 対偶 (第6章と同じ命題をタクティクで) -/
 theorem ex6_1 (p q : Prop) : (p → q) → ¬q → ¬p := by
   sorry
 
-/-- 演習6-2: ∧ の組み替え -/
+/-- 演習7-2: ∧ の組み替え -/
 theorem ex6_2 (p q r : Prop) : p ∧ (q ∧ r) → (p ∧ q) ∧ r := by
   sorry
 
-/-- 演習6-3: `rw` を使ってみよう (うまくいかなければ `omega` でもよい) -/
+/-- 演習7-3: `rw` を使ってみよう (うまくいかなければ `omega` でもよい) -/
 theorem ex6_3 (a b : Nat) (h : a = 2 * b) (hb : b = 3) : a = 6 := by
   sorry
 
-/-- 演習6-4: ヒント `List.length_append` -/
+/-- 演習7-4: ヒント `List.length_append` -/
 theorem ex6_4 (xs ys : List Nat) : (xs ++ ys).length = ys.length + xs.length := by
   sorry
 
-/-- 演習6-5 -/
+/-- 演習7-5 -/
 theorem ex6_5 (n : Nat) (h : n > 5) : n ≠ 3 := by
   sorry
 
-/-- 演習6-6: ∨ と ∧ -/
+/-- 演習7-6: ∨ と ∧ -/
 theorem ex6_6 (p q r : Prop) : (p ∨ q) ∧ r → (p ∧ r) ∨ (q ∧ r) := by
   sorry
 
-end Ch06
+end Ch07

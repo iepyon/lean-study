@@ -1,10 +1,10 @@
 /-!
-# 第12章 結果整合性：イベント参加申込と読み取りモデル
+# 第14章 結果整合性：イベント参加申込と読み取りモデル
 
 DDD では、集約をまたぐ整合性をドメインイベントで **後から** 揃えることが多い（結果整合性）。
 この章では、よくある「イベント参加申込」を題材に、次の3つを証明する。
 
-1. **書き込み側の不変条件**: 承認数は常に定員以下（第9章と同じ手法）
+1. **書き込み側の不変条件**: 承認数は常に定員以下（第12章と同じ手法）
 2. **途中でも崩れない対応関係**: 読み取りモデルの参加人数は、未配信のイベントを足せば
    書き込み側と一致する。全部配信し終えたら、ずれはゼロになる
 3. **冪等性**: メッセージ基盤は「少なくとも1回」届けるので、同じメッセージが2回届いても
@@ -14,7 +14,7 @@ DDD では、集約をまたぐ整合性をドメインイベントで **後か�
 「未配信のものを全部届けたら揃う」という、有限の操作列についての定理に言い換える。
 -/
 
-namespace Ch12
+namespace Ch14
 
 abbrev UserId := Nat
 
@@ -70,7 +70,7 @@ def Roster.handle (r : Roster) : Cmd → Roster × List DomainEvent
 
 abbrev Roster.Inv (r : Roster) : Prop := r.approvedCount ≤ r.capacity
 
-/-- 演習12-1: どのコマンドも定員の不変条件を保つ
+/-- 演習14-1: どのコマンドも定員の不変条件を保つ
 (ヒント: `cases c`、`simp only [Roster.handle]`、`split` を重ねる。
 承認した場合は `show r.approvedCount + 1 ≤ r.capacity` として omega) -/
 theorem handle_inv (r : Roster) (c : Cmd) (h : r.Inv) : (r.handle c).1.Inv := by
@@ -95,7 +95,7 @@ def net : List DomainEvent → Int
   | [] => 0
   | e :: es => delta e + net es
 
-/-- 演習12-2: 増減の合計は、連結したリストでは足し算になる -/
+/-- 演習14-2: 増減の合計は、連結したリストでは足し算になる -/
 theorem net_append (es fs : List DomainEvent) : net (es ++ fs) = net es + net fs := by
   sorry
 
@@ -141,7 +141,7 @@ theorem command_consistent (s : System) (c : Cmd) (h : s.Consistent) :
   simp only [System.Consistent, System.command] at *
   omega
 
-/-- 演習12-3: 配信も対応関係を保つ
+/-- 演習14-3: 配信も対応関係を保つ
 (ヒント: `unfold System.deliver` のあと `split`。
 2つ目の場合は `next e es hp =>` で名前を付け、`rw [hp, net] at h` してから omega) -/
 theorem deliver_consistent (s : System) (h : s.Consistent) : s.deliver.Consistent := by
@@ -159,7 +159,7 @@ def System.run (s : System) : List Step → System
   | [] => s
   | st :: sts => (s.step st).run sts
 
-/-- 演習12-4: コマンドと配信がどんな順番で混ざっても、対応関係は崩れない -/
+/-- 演習14-4: コマンドと配信がどんな順番で混ざっても、対応関係は崩れない -/
 theorem run_consistent (s : System) (sts : List Step) (h : s.Consistent) :
     (s.run sts).Consistent := by
   sorry
@@ -236,12 +236,12 @@ def View.receive (v : View) (m : Msg) : View :=
 example : (View.receiveNaive (View.receiveNaive ⟨0, []⟩ ⟨1, .approved 7⟩) ⟨1, .approved 7⟩)
     ≠ View.receiveNaive ⟨0, []⟩ ⟨1, .approved 7⟩ := by decide
 
-/-- 演習12-5: 冪等な実装では、2回受け取っても1回と同じ
+/-- 演習14-5: 冪等な実装では、2回受け取っても1回と同じ
 (ヒント: `by_cases h : m.id ∈ v.seen` で場合分けし、それぞれ `simp [View.receive, h]`) -/
 theorem receive_idem (v : View) (m : Msg) : (v.receive m).receive m = v.receive m := by
   sorry
 
-/-- 演習12-6: 処理済みのメッセージは何も変えない -/
+/-- 演習14-6: 処理済みのメッセージは何も変えない -/
 theorem receive_seen (v : View) (m : Msg) (h : m.id ∈ v.seen) : v.receive m = v := by
   sorry
 
@@ -254,4 +254,4 @@ theorem receive_seen (v : View) (m : Msg) (h : m.id ∈ v.seen) : v.receive m = 
 - イベントの配信順が入れ替わる（キューではなく集合で届く）場合、`Consistent` はまだ成り立つか
 -/
 
-end Ch12
+end Ch14

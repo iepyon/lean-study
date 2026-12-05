@@ -1,5 +1,5 @@
 /-!
-# 第8章 型に不変条件を埋め込む
+# 第11章 型に不変条件を埋め込む
 
 テストは「不正な値が来たら検出する」。Lean では一歩進めて、
 **不正な値をそもそも作れない型** を定義できる。
@@ -12,7 +12,7 @@
 証明を渡さないと値を作れないので、チェックの書き忘れが **コンパイルエラー** になる。
 -/
 
-namespace Ch08
+namespace Ch11
 
 /-! ## Subtype -/
 
@@ -78,26 +78,26 @@ def thirdOpt (xs : Array Nat) : Option Nat := xs[2]?          -- 証明がなけ
 /-- 0〜100 のパーセント値 -/
 abbrev Percent := { n : Nat // n ≤ 100 }
 
-/-- 演習8-1: 50% を表す値を作る -/
+/-- 演習11-1: 50% を表す値を作る -/
 def fifty : Percent := sorry
 
-/-- 演習8-2: 2つのパーセントを足す。100 を超えたら 100 にする
+/-- 演習11-2: 2つのパーセントを足す。100 を超えたら 100 にする
 (ヒント: `min x 100` と `Nat.min_le_right`) -/
 def Percent.addClamp (a b : Percent) : Percent := sorry
 
 -- #eval (Percent.addClamp fifty fifty).val   -- 100
 
-/-- 演習8-3: 引当の解除。解除数 n が引当数以下のときだけ成功する -/
+/-- 演習11-3: 引当の解除。解除数 n が引当数以下のときだけ成功する -/
 def Stock.release (s : Stock) (n : Nat) : Option Stock := sorry
 
-/-- 演習8-4: 出荷。引当済みの n 個を出荷し、実在庫と引当数を両方 n 減らす。
+/-- 演習11-4: 出荷。引当済みの n 個を出荷し、実在庫と引当数を両方 n 減らす。
 n が引当数以下のときだけ成功する -/
 def Stock.ship (s : Stock) (n : Nat) : Option Stock := sorry
 
-/-- 演習8-5: 空でないリストの先頭。`h` があるので Option を返さなくてよい
+/-- 演習11-5: 空でないリストの先頭。`h` があるので Option を返さなくてよい
 (ヒント: 空リストの場合は `absurd rfl h` で「ありえない」と示す) -/
 def safeHead (xs : List Nat) (h : xs ≠ []) : Nat := sorry
 
 -- #eval safeHead [7, 8, 9] (by simp)   -- 7
 
-end Ch08
+end Ch11

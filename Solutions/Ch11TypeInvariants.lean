@@ -1,6 +1,6 @@
-/-! # 第8章 解答例 -/
+/-! # 第11章 解答例 -/
 
-namespace Solution.Ch08
+namespace Solution.Ch11
 
 structure Stock where
   onHand : Nat
@@ -39,4 +39,4 @@ def safeHead (xs : List Nat) (h : xs ≠ []) : Nat :=
 
 #eval safeHead [7, 8, 9] (by simp)   -- 7
 
-end Solution.Ch08
+end Solution.Ch11

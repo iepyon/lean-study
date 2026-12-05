@@ -1,6 +1,6 @@
-/-! # 第12章 解答例 -/
+/-! # 第14章 解答例 -/
 
-namespace Solution.Ch12
+namespace Solution.Ch14
 
 abbrev UserId := Nat
 
@@ -217,4 +217,4 @@ theorem receive_idem (v : View) (m : Msg) : (v.receive m).receive m = v.receive 
 theorem receive_seen (v : View) (m : Msg) (h : m.id ∈ v.seen) : v.receive m = v := by
   simp [View.receive, h]
 
-end Solution.Ch12
+end Solution.Ch14

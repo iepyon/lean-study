@@ -1,10 +1,10 @@
-import Solutions.Ch09Aggregate
+import Solutions.Ch12Aggregate
 
-/-! # 第10章 解答例 -/
+/-! # 第13章 解答例 -/
 
-namespace Solution.Ch10
+namespace Solution.Ch13
 
-open Solution.Ch09
+open Solution.Ch12
 
 def Inventory.run (s : Inventory) : List Cmd → Inventory
   | [] => s
@@ -36,4 +36,4 @@ theorem ship_available (s : Inventory) (n : Nat) (h : s.Inv) :
     omega
   next => rfl
 
-end Solution.Ch10
+end Solution.Ch13

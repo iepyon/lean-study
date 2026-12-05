@@ -1,7 +1,7 @@
 /-!
-# 第9章 操作が不変条件を保つことを証明する
+# 第12章 操作が不変条件を保つことを証明する
 
-第8章は「値に証明を持たせる」方法だった。この章では、DDD の集約のように
+第11章は「値に証明を持たせる」方法だった。この章では、DDD の集約のように
 **普通のデータ + 操作 + 不変条件** を分けて書き、
 「どの操作も不変条件を壊さない」ことを定理として証明する。
 
@@ -9,7 +9,7 @@
 定理は「**どんな状態・どんな数量で** この操作をしても大丈夫」を保証する。
 -/
 
-namespace Ch09
+namespace Ch12
 
 structure Inventory where
   onHand : Nat      -- 実在庫
@@ -63,30 +63,30 @@ example (s : Inventory) (n : Nat) (h : s.Inv) : (s.apply (.reserve n)).Inv := by
 
 /-! ## 演習 -/
 
-/-- 演習9-1: 入荷は不変条件を保つ
+/-- 演習12-1: 入荷は不変条件を保つ
 (ヒント: `show s.reserved ≤ s.onHand + n` と書いてから omega。
 `h` を omega に見せるには `have h' : s.reserved ≤ s.onHand := h`) -/
 theorem receive_inv (s : Inventory) (n : Nat) (h : s.Inv) :
     (s.apply (.receive n)).Inv := by
   sorry
 
-/-- 演習9-2: 引当解除は不変条件を保つ -/
+/-- 演習12-2: 引当解除は不変条件を保つ -/
 theorem release_inv (s : Inventory) (n : Nat) (h : s.Inv) :
     (s.apply (.release n)).Inv := by
   sorry
 
-/-- 演習9-3: 出荷は不変条件を保つ -/
+/-- 演習12-3: 出荷は不変条件を保つ -/
 theorem ship_inv (s : Inventory) (n : Nat) (h : s.Inv) :
     (s.apply (.ship n)).Inv := by
   sorry
 
-/-- 演習9-4: どのコマンドも不変条件を保つ (ヒント: `cases c with` で4通りに分ける) -/
+/-- 演習12-4: どのコマンドも不変条件を保つ (ヒント: `cases c with` で4通りに分ける) -/
 theorem apply_inv (s : Inventory) (c : Cmd) (h : s.Inv) :
     (s.apply c).Inv := by
   sorry
 
-/-! 演習9-5: わざとバグを入れてみよう。
+/-! 演習12-5: わざとバグを入れてみよう。
 `.reserve` の条件 `s.reserved + n ≤ s.onHand` を消したら、どの定理が証明できなくなるか？
 （試したら元に戻すこと） -/
 
-end Ch09
+end Ch12

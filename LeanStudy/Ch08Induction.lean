@@ -1,5 +1,8 @@
 /-!
-# 第7章 帰納法
+# 第8章 帰納法
+
+第5章では `zero + n = n` を例に、ドミノ倒しのような帰納法の雰囲気をつかんだ。
+この章で本格的に使えるようにする。
 
 再帰で定義した関数の性質は、**帰納法**（`induction`）で証明する。
 - 自然数: `zero`（0 の場合）と `succ k ih`（k で成り立つ ⇒ k+1 で成り立つ）
@@ -11,7 +14,7 @@
 再帰関数の1ステップ分を手で展開したいときに使う。
 -/
 
-namespace Ch07
+namespace Ch08
 
 /-! ## 自然数の帰納法 -/
 
@@ -45,21 +48,21 @@ theorem myAppend_nil {α : Type} (xs : List α) : myAppend xs [] = xs := by
 
 /-! ## 演習 -/
 
-/-- 演習7-1: myAppend の結合法則 -/
+/-- 演習8-1: myAppend の結合法則 -/
 theorem myAppend_assoc {α : Type} (xs ys zs : List α) :
     myAppend (myAppend xs ys) zs = myAppend xs (myAppend ys zs) := by
   sorry
 
-/-- 演習7-2: 連結したリストの長さ -/
+/-- 演習8-2: 連結したリストの長さ -/
 theorem myLength_myAppend {α : Type} (xs ys : List α) :
     myLength (myAppend xs ys) = myLength xs + myLength ys := by
   sorry
 
-/-- 演習7-3: double は足し算と交換できる (ヒント: `double_eq` を使う) -/
+/-- 演習8-3: double は足し算と交換できる (ヒント: `double_eq` を使う) -/
 theorem double_add (m n : Nat) : double (m + n) = double m + double n := by
   sorry
 
-/-- 演習7-4 (発展): 0 から n までの和 -/
+/-- 演習8-4 (発展): 0 から n までの和 -/
 def sumTo : Nat → Nat
   | 0 => 0
   | n + 1 => (n + 1) + sumTo n
@@ -69,4 +72,4 @@ def sumTo : Nat → Nat
 theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1) := by
   sorry
 
-end Ch07
+end Ch08

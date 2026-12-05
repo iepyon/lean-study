@@ -1,6 +1,6 @@
-/-! # 第7章 解答例 -/
+/-! # 第8章 解答例 -/
 
-namespace Solution.Ch07
+namespace Solution.Ch08
 
 def double : Nat → Nat
   | 0 => 0
@@ -63,4 +63,4 @@ theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1) := by
     show 2 * ((k + 1) + sumTo k) = (k + 1) * (k + 1 + 1)
     omega
 
-end Solution.Ch07
+end Solution.Ch08

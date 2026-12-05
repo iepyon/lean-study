@@ -1,6 +1,6 @@
-/-! # 第5章 解答例 -/
+/-! # 第6章 解答例 -/
 
-namespace Solution.Ch05
+namespace Solution.Ch06
 
 theorem ex5_1 (p q r : Prop) : (p → q) → (q → r) → p → r :=
   fun hpq hqr hp => hqr (hpq hp)
@@ -19,4 +19,4 @@ theorem ex5_5 (p q : Prop) : (p → q) → ¬q → ¬p :=
 
 theorem ex5_6 : 2 + 3 = 5 := rfl
 
-end Solution.Ch05
+end Solution.Ch06

@@ -1,12 +1,18 @@
+-- 第1部 プログラミングの基本
 import Solutions.Ch01Basics
 import Solutions.Ch02Inductive
 import Solutions.Ch03Structures
 import Solutions.Ch04TypeClasses
-import Solutions.Ch05Propositions
-import Solutions.Ch06Tactics
-import Solutions.Ch07Induction
-import Solutions.Ch08TypeInvariants
-import Solutions.Ch09Aggregate
-import Solutions.Ch10Sequences
-import Solutions.Ch11SpecImpl
-import Solutions.Ch12EventualConsistency
+-- 第2部 はじめての証明
+import Solutions.Ch05OnePlusOne
+import Solutions.Ch06Propositions
+import Solutions.Ch07Tactics
+import Solutions.Ch08Induction
+-- 第3部 純粋関数の性質を証明する
+import Solutions.Ch09PureProperties
+import Solutions.Ch10SpecImpl
+-- 第4部 不変条件を守る（DDD）
+import Solutions.Ch11TypeInvariants
+import Solutions.Ch12Aggregate
+import Solutions.Ch13Sequences
+import Solutions.Ch14EventualConsistency

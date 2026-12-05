@@ -1,6 +1,6 @@
-/-! # 第11章 解答例 -/
+/-! # 第10章 解答例 -/
 
-namespace Solution.Ch11
+namespace Solution.Ch10
 
 def sumSpec : List Nat → Nat
   | [] => 0
@@ -44,4 +44,4 @@ theorem revAcc_eq {α : Type} (acc xs : List α) : revAcc acc xs = revSpec xs ++
 theorem sq_mod4_small : ∀ n, n < 20 → n * n % 4 = 0 ∨ n * n % 4 = 1 := by
   decide
 
-end Solution.Ch11
+end Solution.Ch10
