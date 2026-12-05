@@ -46,7 +46,7 @@ lake build
 |---|---|---|
 | 5 | `Ch05OnePlusOne.lean` | 自然数を自分で作り、1 + 1 = 2 を定義から証明する。帰納法の入口 |
 | 6 | `Ch06Propositions.lean` | 命題と証明、Bool と Prop の違い、∀ |
-| 7 | `Ch07Tactics.lean` | タクティク（`intro` `exact` `cases` `rw` `simp` `omega` `decide`） |
+| 7 | `Ch07Tactics.lean` | タクティク。Infoview の読み方から始め、1つずつ前後のゴールを見ながら覚える |
 | 8 | `Ch08Induction.lean` | 帰納法で自作関数の性質を証明する |
 
 ### 第3部 純粋関数の性質を証明する
