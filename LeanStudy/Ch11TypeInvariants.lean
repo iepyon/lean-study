@@ -16,8 +16,11 @@ namespace Ch11
 
 /-! ## Subtype -/
 
+-- `abbrev` は型や関数に「別名」を付ける def。中身が常に透けて見えるので、
+-- EvenNat を Subtype としてそのまま扱える（.val などが使える）
 abbrev EvenNat := { n : Nat // n % 2 = 0 }
 
+-- 値と「条件を満たす証明」の組で作る。`by decide` は 4 % 2 = 0 を計算で確かめる
 def four : EvenNat := ⟨4, by decide⟩
 -- def three : EvenNat := ⟨3, by decide⟩   -- エラー: 3 % 2 = 0 は成り立たない
 
@@ -36,7 +39,10 @@ structure Stock where
 def empty : Stock := { onHand := 0, reserved := 0, inv := Nat.le_refl 0 }
 
 /-- 入荷: 実在庫が増えるだけなので、常に不変条件を保つ。
-`by ... omega` で「新しい値でも不変条件が成り立つ」ことを証明している。 -/
+`inv := by ...` の部分で「新しい値でも不変条件が成り立つ」ことを証明している。
+- `have := s.inv` : 元の s の不変条件（s.reserved ≤ s.onHand）を手元に置く（名前を省くと this になる）
+- `;` : タクティクを1行に並べる区切り
+- `omega` : 「s.reserved ≤ s.onHand なら s.reserved ≤ s.onHand + n」を計算で示す -/
 def Stock.receive (s : Stock) (n : Nat) : Stock :=
   { onHand := s.onHand + n
     reserved := s.reserved
@@ -58,13 +64,15 @@ def Stock.reserveBad (s : Stock) (n : Nat) : Stock :=
 
 ガード節の書き忘れを、テストではなくコンパイラが見つける。 -/
 
+-- reserve は Option Stock を返すので、`.map (·.reserved)` で中の引当数だけ取り出して表示する
 #eval ((empty.receive 10).reserve 3).map (·.reserved)    -- some 3
 #eval ((empty.receive 10).reserve 30).map (·.reserved)   -- none
 
 /-! ## 添字の範囲を証明で保証する
 
 `xs[i]` は「i が範囲内」という証明を要求する。証明がなければコンパイルできないので、
-範囲外アクセスの例外は起こらない。 -/
+範囲外アクセスの例外は起こらない。
+`#[10, 20, 30]` は Array（配列）の書き方。List と違い、添字で速くアクセスできる。 -/
 
 def third (xs : Array Nat) (h : 2 < xs.size) : Nat := xs[2]   -- h が自動で使われる
 

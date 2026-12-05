@@ -64,9 +64,27 @@
 | `if h : 条件 then ... else ...` | then 側で条件の証明 `h` を使える |
 | `xs[i]` / `xs[i]?` | 範囲内の証明が必要な添字 / 証明なしなら Option |
 
-## 詰まったとき
 
-- Infoview でゴールと仮定を必ず確認する
-- `exact?` を書くと、ゴールを閉じる補題を探してくれる
-- `#check @Nat.add_comm` のように補題の型を確認する
-- いったん `sorry` で飛ばして、全体の流れを先に組み立てる
+## よくあるエラーと対処
+
+| 表示 | 意味 | まずやること |
+|---|---|---|
+| `declaration uses 'sorry'`（黄色） | `sorry` が残っている | 演習ではこれが出発点。消せたら完成 |
+| `unsolved goals` | 証明がまだ終わっていない | Infoview で残っているゴールを見て、続きのタクティクを書く |
+| `no goals to be proved` / `no goals` | もう証明が終わっているのに、まだタクティクが書いてある | その行を消す |
+| `type mismatch` | 渡したものの型が、期待されている型と違う | Infoview で「期待される型」と「実際の型」を見比べる |
+| `unknown identifier 'xxx'` | その名前が見つからない | 綴り、`open` の有無、定義した章の `namespace` を確認する |
+| `failed to synthesize` | 型クラスのインスタンスが見つからない | `deriving Repr` の付け忘れ（#eval のとき）や、`instance` の書き忘れを確認する |
+| `omega could not prove the goal` | omega が扱えない形が含まれている | 掛け算 `x * y` などを `have` で補題にして手元に置く。`unfold` で定義を展開し忘れていないか見る |
+| `The rfl tactic failed` | 計算しても両辺が同じにならない | 本当に計算だけで済むか考える。済まないなら帰納法や `omega` を使う |
+| `tactic 'rewrite' failed, did not find instance of the pattern` | `rw` で書き換えたい形がゴールに見つからない | 書き換えたい形がゴールにそのまま現れているか確認する。`show` で形を整える |
+| `fail to show termination` | 再帰が終わることを Lean が確かめられない | 再帰呼び出しの引数が、元より小さくなっているか確認する |
+
+## 詰まったときの手順
+
+1. Infoview でゴールと仮定を書き出す（紙に写すと整理しやすい）
+2. 「迷ったら：ゴールの形を見る」表（第7章）で、試すタクティクを選ぶ
+3. 関数の定義が絡むなら、`show` や `unfold` で定義を1段展開してみる
+4. 公式（補題）が使えそうなら、`exact?` と書くと Lean が候補を探してくれる。`#check Nat.add_comm` で公式の中身を確認できる
+5. それでもだめなら、その部分を `sorry` にして先へ進み、全体の流れを先に作る
+6. 解答例（`Solutions/`）を見る。見たあとで、何も見ずにもう一度書いてみる

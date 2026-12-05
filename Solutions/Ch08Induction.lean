@@ -21,6 +21,9 @@ def myLength {α : Type} : List α → Nat
   | [] => 0
   | _ :: xs => myLength xs + 1
 
+theorem ex8_1 {α : Type} (x : α) (xs : List α) : myLength (x :: xs) = myLength xs + 1 := by
+  rfl     -- 定義の2行目そのもの
+
 theorem myAppend_assoc {α : Type} (xs ys zs : List α) :
     myAppend (myAppend xs ys) zs = myAppend xs (myAppend ys zs) := by
   induction xs with

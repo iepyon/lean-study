@@ -16,6 +16,11 @@ DDD では、集約をまたぐ整合性をドメインイベントで **後か�
 
 namespace Ch14
 
+/-! ## モデル（書き込み側）
+
+まず登場するものを定義する。新しい書き方には説明を付けた。 -/
+
+-- ユーザー ID は自然数で表す。abbrev で「UserId」という読みやすい別名を付ける
 abbrev UserId := Nat
 
 inductive Status where
@@ -27,6 +32,7 @@ inductive Status where
 structure Roster where
   capacity : Nat                       -- 定員
   status : UserId → Option Status      -- 各ユーザーの申込状態 (none = 未申込)
+  -- ↑ 「ユーザー ID を渡すと状態を返す関数」を、辞書（Map）の代わりに使っている
   approvedCount : Nat                  -- 承認数
 
 inductive Cmd where
@@ -46,7 +52,9 @@ def update (f : UserId → Option Status) (u : UserId) (v : Option Status) :
     UserId → Option Status :=
   fun x => if x = u then v else f x
 
-/-- コマンドを処理し、新しい状態と発行したイベントを返す -/
+/-- コマンドを処理し、新しい状態と発行したイベントを返す。
+`Roster × List DomainEvent` は「Roster と イベントのリスト の組」という型。
+組は `(a, b)` で作り、`.1` で1つ目、`.2` で2つ目を取り出す -/
 def Roster.handle (r : Roster) : Cmd → Roster × List DomainEvent
   | .apply u =>
     match r.status u with
@@ -99,7 +107,8 @@ def net : List DomainEvent → Int
 theorem net_append (es fs : List DomainEvent) : net (es ++ fs) = net es + net fs := by
   sorry
 
-/-- 集約の承認数の変化は、発行したイベントの増減と一致する (証明済み) -/
+/-- 集約の承認数の変化は、発行したイベントの増減と一致する (証明済み)
+`(... : Int)` は自然数を整数に変換する書き方。減ることもあるので、整数で比べる -/
 theorem handle_net (r : Roster) (c : Cmd) :
     ((r.handle c).1.approvedCount : Int) = r.approvedCount + net (r.handle c).2 := by
   cases c with
@@ -136,10 +145,10 @@ def System.Consistent (s : System) : Prop :=
 /-- コマンドは対応関係を保つ (証明済み。handle_net と net_append を使っている) -/
 theorem command_consistent (s : System) (c : Cmd) (h : s.Consistent) :
     (s.command c).Consistent := by
-  have h1 := handle_net s.roster c
-  have h2 := net_append s.pending (s.roster.handle c).2
-  simp only [System.Consistent, System.command] at *
-  omega
+  have h1 := handle_net s.roster c                      -- 承認数の変化 = 発行イベントの増減
+  have h2 := net_append s.pending (s.roster.handle c).2  -- キューの末尾に足すと増減も足し算
+  simp only [System.Consistent, System.command] at *     -- 定義を展開（at * は「仮定もすべて」）
+  omega                                                  -- あとは足し算の整理
 
 /-- 演習14-3: 配信も対応関係を保つ
 (ヒント: `unfold System.deliver` のあと `split`。

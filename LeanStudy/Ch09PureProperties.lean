@@ -17,7 +17,16 @@ PBT はランダムな入力で確かめ、Lean は全入力について証明�
 | 範囲 | 出力がいつも決まった範囲に入る | 割引後の価格は元の価格以下 |
 | 別ルート | 順番を変えても同じ結果になる（ならない） | クーポンの適用順、税の端数処理 |
 
-この章で使うのは第6〜8章のタクティク（`cases` `rfl` `simp` `omega` `induction` `decide`）だけ。
+この章で使うのは、主に第6〜8章のタクティク（`cases` `rfl` `simp` `omega` `induction` `decide`）。
+
+## この章で新しく使う書き方
+
+| 書き方 | 意味 |
+|---|---|
+| `unfold f` | ゴールの中の関数 `f` を、定義の中身に置き換える（展開する） |
+| `have 名前 : 命題 := 証明` | 途中で使う事実を、仮定として手元に置く。omega などがそれを使えるようになる |
+| `t1 <;> t2` | t1 で分かれた **すべての** ゴールに t2 を使う |
+| `Nat.mul_le_mul_left` など | Lean に最初から入っている証明済みの公式（補題）。`#check Nat.mul_le_mul_left` で中身を確認できる |
 -/
 
 namespace Ch09
@@ -54,7 +63,9 @@ theorem Rank.fromCode_toCode (r : Rank) : Rank.fromCode r.toCode = some r := by
 def capRate (r : Nat) : Nat := min r 50
 
 theorem capRate_idem (r : Nat) : capRate (capRate r) = capRate r := by
+  -- 【前】 ⊢ capRate (capRate r) = capRate r
   unfold capRate
+  -- 【後】 ⊢ min (min r 50) 50 = min r 50   （capRate を中身に置き換えた）
   omega               -- omega は min や max も扱える
 
 /-! ## 3. 不変量：変換しても変わらないもの -/
@@ -88,7 +99,11 @@ def discounted (p r : Nat) : Nat := p * (100 - capRate r) / 100
 /-- 割引しても元の価格を超えない。掛け算が入るので、補題を組み合わせる -/
 theorem discounted_le (p r : Nat) : discounted p r ≤ p := by
   unfold discounted
-  apply Nat.div_le_of_le_mul          -- a ≤ c * b なら a / c ≤ b
+  -- 【後】 ⊢ p * (100 - capRate r) / 100 ≤ p
+  apply Nat.div_le_of_le_mul          -- 公式「a ≤ c * b なら a / c ≤ b」を後ろから使う
+  -- 【後】 ⊢ p * (100 - capRate r) ≤ 100 * p   （割り算が消えた）
+  -- omega は p * (100 - capRate r) のような「変数 × 変数」は計算できない。
+  -- そこで「p * (100 - capRate r) ≤ p * 100」という事実を公式から作って手元に置く
   have : p * (100 - capRate r) ≤ p * 100 := Nat.mul_le_mul_left p (Nat.sub_le 100 _)
   omega
 

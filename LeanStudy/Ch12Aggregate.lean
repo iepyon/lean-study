@@ -46,20 +46,32 @@ def Inventory.apply (s : Inventory) : Cmd → Inventory
 
 証明の型:「s が不変条件を満たす → 操作後も満たす」
 
-`show` で `apply` を1段展開した形をゴールに書き、`split` で if を場合分けする。 -/
+手順は第8章と同じ「展開してから使う」。
+
+1. `show` で `apply` を1段展開した形をゴールに書く（中に `if` が現れる）
+2. `split` で `if` の then 側と else 側の2つのゴールに分ける
+3. `next 名前 =>` で、それぞれのゴールに進む。then 側では条件が成り立つことを
+   仮定として使えるので、それに名前を付ける -/
 
 theorem reserve_inv (s : Inventory) (n : Nat) (h : s.Inv) :
     (s.apply (.reserve n)).Inv := by
+  -- 【前】 h : s.Inv  ⊢ (s.apply (.reserve n)).Inv
   show (if s.reserved + n ≤ s.onHand then { s with reserved := s.reserved + n } else s).Inv
+  -- 【後】 apply を展開して if が見えるようになった
   split
-  next hc => exact hc     -- 引当が成功した場合: 条件 hc がそのまま不変条件になる
-  next => exact h         -- 拒否された場合: 状態は s のまま
+  -- 【後】 ゴールが2つに分かれる
+  --   then 側: 条件 s.reserved + n ≤ s.onHand が成り立つ場合
+  --   else 側: 成り立たない場合
+  next hc => exact hc
+  -- then 側: hc : s.reserved + n ≤ s.onHand。引当後の状態の不変条件はまさにこれ
+  next => exact h
+  -- else 側: 拒否されて状態は s のまま。元の不変条件 h がそのまま使える
 
 -- 最近の Lean には SMT 風の自動証明タクティク `grind` もある。
 -- 上の証明は次の1行でも済む（自動化に頼る前に、手で書けるようにしておくと理解が深まる）
 example (s : Inventory) (n : Nat) (h : s.Inv) : (s.apply (.reserve n)).Inv := by
-  simp only [Inventory.apply]
-  grind
+  simp only [Inventory.apply]   -- apply を展開する（show を自分で書く代わり）
+  grind                         -- 場合分けも計算も自動で
 
 /-! ## 演習 -/
 

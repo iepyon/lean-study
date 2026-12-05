@@ -1,25 +1,51 @@
 /-!
 # 第6章 命題と証明
 
-Lean では **命題は型、証明はその型の値** として扱う（カリー＝ハワード対応）。
+第5章では `1 + 1 = 2` を証明した。この章では「ならば」「かつ」「または」のような
+論理を、Lean でどう書いて、どう証明するかを学ぶ。
+
+## いちばん大事な考え方：命題は型、証明は値
+
+Lean では、
+
+- **命題**（「p ならば p」のような主張）は **型** として書く
+- その命題の **証明** は、その型を持つ **値**（プログラム）として書く
+
+「型 `Nat` の値として `3` を書く」のと同じ感覚で、
+「型 `p → p` の値として、その証明を書く」。
+証明が正しいかどうかは、型チェックが通るかどうかで決まる。
+（これをカリー＝ハワード対応と呼ぶ。名前は覚えなくてよい）
+
+この章では、証明を関数や組（ペア）として **直接書く**。
+次の第7章では、同じ証明を1歩ずつ組み立てる「タクティク」を学ぶ。
+この章が難しく感じたら、第7章を先に読んでから戻ってきてもよい。
+
+## 早見表
 
 | 論理 | Lean の書き方 | 証明の作り方 |
 |---|---|---|
 | P ならば Q | `P → Q` | P の証明を受け取って Q の証明を返す関数 |
-| P かつ Q | `P ∧ Q` | `⟨P の証明, Q の証明⟩` |
+| P かつ Q | `P ∧ Q` | `⟨P の証明, Q の証明⟩`（2つを組にする） |
 | P または Q | `P ∨ Q` | `Or.inl (P の証明)` か `Or.inr (Q の証明)` |
-| P ではない | `¬P` | `P → False` |
+| P ではない | `¬P` | `P → False`（P だと仮定すると矛盾する） |
 | すべての x で P x | `∀ x, P x` | x を受け取って `P x` の証明を返す関数 |
 | a と b は等しい | `a = b` | `rfl`（計算すれば同じ）など |
 
-記号の入力: `→` は `\to`、`∧` は `\and`、`∨` は `\or`、`¬` は `\not`、`∀` は `\all`
+記号の入力: `→` は `\to`、`∧` は `\and`、`∨` は `\or`、`¬` は `\not`、`∀` は `\all`、
+`⟨` `⟩` は `\<` `\>`
+
+命題の名前には `p` `q` `r` を、その証明の名前には `hp` `hq` を使うのが慣習。
+`h` は hypothesis（仮定）の頭文字で、`hp` は「p の証明」と読む。
 -/
 
 namespace Ch06
 
-/-! ## 等式の証明 -/
+-- 練習のため、使わない仮定もわざと置いている。その「未使用」の警告を出さない設定
+set_option linter.unusedVariables false
 
-#check (1 + 1 = 2 : Prop)              -- 命題そのもの
+/-! ## 等式 -/
+
+#check (1 + 1 = 2 : Prop)              -- Prop。つまり「命題」という型
 
 theorem one_plus_one : 1 + 1 = 2 := rfl   -- 第5章で定義からたどった 1 + 1 = 2
 
@@ -36,6 +62,60 @@ theorem one_plus_one : 1 + 1 = 2 := rfl   -- 第5章で定義からたどった 
 #check 2 + 2 = 4            -- Prop （命題。#eval はできない）
 example : 2 + 2 = 4 := by decide
 
+/-! ## ならば (→) は関数
+
+「p ならば p」の証明は、「p の証明を受け取って、p の証明を返す関数」。
+受け取ったものをそのまま返せばよい。 -/
+
+theorem my_imp_self (p : Prop) : p → p :=
+  fun hp => hp       -- hp（p の証明）を受け取って、そのまま返す
+
+/-- 「ならば」が2つ続くときは、引数を2つ受け取る関数 -/
+theorem my_imp_first (p q : Prop) : p → q → p :=
+  fun hp hq => hp    -- p の証明と q の証明を受け取り、p の証明の方を返す
+
+/-! ## かつ (∧) は組
+
+「p かつ q」の証明は、p の証明と q の証明の **組** `⟨hp, hq⟩`。
+組から取り出すときは、`.1` で左、`.2` で右。 -/
+
+theorem my_and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q :=
+  ⟨hp, hq⟩           -- 2つの証明を組にする
+
+theorem my_and_swap (p q : Prop) : p ∧ q → q ∧ p :=
+  fun h => ⟨h.2, h.1⟩
+  -- h : p ∧ q を受け取る。h.1 は p の証明、h.2 は q の証明
+  -- 順番を入れ替えて組にすれば q ∧ p の証明になる
+
+/-! ## または (∨) は「どちらか」
+
+「p または q」の証明は、左（p）か右（q）のどちらか一方の証明に印を付けたもの。
+
+- `Or.inl hp` : 左側 p が成り立つ、という証明（inl = in left）
+- `Or.inr hq` : 右側 q が成り立つ、という証明（inr = in right）
+
+`p ∨ q` を受け取って使うときは、どちらだったかわからないので、
+`match` で **両方の場合** を書く。 -/
+
+theorem my_or_intro (p q : Prop) (hp : p) : p ∨ q :=
+  Or.inl hp          -- 左側 p が成り立つので、p ∨ q も成り立つ
+
+theorem my_or_swap (p q : Prop) : p ∨ q → q ∨ p :=
+  fun h =>
+    match h with
+    | Or.inl hp => Or.inr hp    -- p だった場合: q ∨ p の右側として返す
+    | Or.inr hq => Or.inl hq    -- q だった場合: q ∨ p の左側として返す
+
+/-! ## ではない (¬)
+
+`¬p` は「p だと仮定すると矛盾（False）になる」という意味で、正体は `p → False`。
+だから `¬p` の証明 `hnp` は関数で、p の証明を渡すと False が出てくる。 -/
+
+theorem my_not_not_intro (p : Prop) : p → ¬¬p :=
+  fun hp hnp => hnp hp
+  -- ¬¬p は (¬p) → False。つまり ¬p の証明 hnp を受け取って False を作ればよい
+  -- hnp に hp（p の証明）を渡すと False が作れる
+
 /-! ## すべての (∀)
 
 `∀ n, P n` は「どんな n についても P n」。その証明は
@@ -44,55 +124,46 @@ example : 2 + 2 = 4 := by decide
 
 theorem add_zero_all : ∀ n : Nat, n + 0 = n :=
   fun n => show n + 0 = n from rfl
+  -- n を受け取り、「n + 0 = n」を rfl で証明して返す
+  -- `show 命題 from 証明` は「この証明はこの命題の証明です」と明示する書き方
 
 -- ∀ の証明は関数なので、具体的な値を渡すと、その値についての証明が得られる
 example : 5 + 0 = 5 := add_zero_all 5
 
-/-! ## 含意 = 関数 -/
-
-theorem my_imp_self (p : Prop) : p → p :=
-  fun hp => hp
-
-/-! ## かつ (∧) -/
-
-theorem my_and_swap (p q : Prop) : p ∧ q → q ∧ p :=
-  fun h => ⟨h.2, h.1⟩   -- h.1 : p,  h.2 : q
-
-/-! ## または (∨) -/
-
-theorem my_or_swap (p q : Prop) : p ∨ q → q ∨ p :=
-  fun h =>
-    match h with
-    | Or.inl hp => Or.inr hp
-    | Or.inr hq => Or.inl hq
-
-/-! ## 否定 (¬) -/
-
-theorem my_not_not_intro (p : Prop) : p → ¬¬p :=
-  fun hp hnp => hnp hp     -- ¬¬p は (p → False) → False
-
 /-!
 ## 演習
 
-ここではタクティク (`by ...`) を使わず、項（関数や ⟨_, _⟩）で証明を書いてみよう。
+ここではタクティク (`by ...`) を使わず、関数や ⟨_, _⟩ で証明を書いてみよう。
+迷ったら「ゴールの型が何か」「手元にある証明の型が何か」を書き出すとよい。
+易しい順に並んでいる。
 -/
 
-/-- 演習6-1: 三段論法 -/
-theorem ex5_1 (p q r : Prop) : (p → q) → (q → r) → p → r := sorry
+/-- 演習6-1: 受け取ったものを返すだけ (ヒント: `fun hp => ...`) -/
+theorem ex6_1 (p : Prop) (hp : p) : p := sorry
 
-/-- 演習6-2 -/
-theorem ex5_2 (p q : Prop) : p ∧ q → p := sorry
+/-- 演習6-2: 組を作る (ヒント: `⟨_, _⟩`。順番に注意) -/
+theorem ex6_2 (p q : Prop) (hp : p) (hq : q) : q ∧ p := sorry
 
-/-- 演習6-3 -/
-theorem ex5_3 (p q : Prop) : p → p ∨ q := sorry
+/-- 演習6-3: 組から取り出す (ヒント: `fun h => h.1`) -/
+theorem ex6_3 (p q : Prop) : p ∧ q → p := sorry
 
-/-- 演習6-4: 場合分け (ヒント: `Or.elim`) -/
-theorem ex5_4 (p q r : Prop) : p ∨ q → (p → r) → (q → r) → r := sorry
+/-- 演習6-4: 「または」を作る (ヒント: Or.inl か Or.inr のどちらか) -/
+theorem ex6_4 (p q : Prop) : q → p ∨ q := sorry
 
-/-- 演習6-5: 対偶 -/
-theorem ex5_5 (p q : Prop) : (p → q) → ¬q → ¬p := sorry
+/-- 演習6-5: 三段論法。p から q、q から r が言えるなら、p から r が言える
+(ヒント: `fun hpq hqr hp => ...`。hpq に hp を渡すと q の証明になる) -/
+theorem ex6_5 (p q r : Prop) : (p → q) → (q → r) → p → r := sorry
 
-/-- 演習6-6 -/
-theorem ex5_6 : 2 + 3 = 5 := sorry
+/-- 演習6-6: 場合分け。p でも q でも r が言えるなら、p ∨ q から r が言える
+(ヒント: `match h with` で2つの場合を書く。my_or_swap をまねる) -/
+theorem ex6_6 (p q r : Prop) : p ∨ q → (p → r) → (q → r) → r := sorry
+
+/-- 演習6-7: 対偶。p ならば q のとき、q でないなら p でない
+(ヒント: ¬p は p → False なので、引数を3つ受け取る関数になる。
+`fun hpq hnq hp => ...` で、False を作ればよい) -/
+theorem ex6_7 (p q : Prop) : (p → q) → ¬q → ¬p := sorry
+
+/-- 演習6-8: 計算で確かめられる等式 -/
+theorem ex6_8 : 2 + 3 = 5 := sorry
 
 end Ch06
