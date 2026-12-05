@@ -9,3 +9,4 @@ import Solutions.Ch08TypeInvariants
 import Solutions.Ch09Aggregate
 import Solutions.Ch10Sequences
 import Solutions.Ch11SpecImpl
+import Solutions.Ch12EventualConsistency

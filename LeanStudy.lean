@@ -9,3 +9,4 @@ import LeanStudy.Ch08TypeInvariants
 import LeanStudy.Ch09Aggregate
 import LeanStudy.Ch10Sequences
 import LeanStudy.Ch11SpecImpl
+import LeanStudy.Ch12EventualConsistency
